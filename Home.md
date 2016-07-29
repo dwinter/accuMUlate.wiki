@@ -25,7 +25,7 @@ To run `accuMUlate` you will need a bam file, reference genome, and a parameters
 Running `accuMUlate` on whole-genome data with many samples can be time-consuming. Fortunately, the mutation-calling model treats each site in the genome interdependently, meaning the process can be parallelized very easily. The program itself can only make use of a single processor, but it is possible to make use of multiple processors using [GNU parallel](http://www.gnu.org/software/parallel/) and calling mutations from non-overlapping genomic regions of the reference genome using the `-r` option.
 
 ```sh
-parallel -j #ofCPUs ./accuMUlate -c parameters.ini -b alignment.bam -r reference_genome.fasta -i {} ::: temporary_directory/* > unsorted_out.txt`
+parallel -j [n. CPUs] ./accuMUlate -c parameters.ini -b alignment.bam -r reference_genome.fasta -i {} ::: temporary_directory/* > unsorted_out.txt`
 ```
 ### Generating genomic windows from a reference genome
 
