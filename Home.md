@@ -13,3 +13,5 @@ If your data is contained in multiple BAM files (perhaps one per sample), a sing
 ## Calculating a denominator 
 
 ## Running in parrallel
+
+Running `accuMUlate` on whole-genome data with many samples can be time-consuming. Fortunately, the mutation-calling model treats each site in the genome interdependently, meaning the process can be parallelized very easily. 
