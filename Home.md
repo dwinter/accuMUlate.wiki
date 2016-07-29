@@ -14,7 +14,7 @@ If your data is contained in multiple BAM files (perhaps one per sample), a sing
 
 ## Running in parrallel
 
-Running `accuMUlate` on whole-genome data with many samples can be time-consuming. Fortunately, the mutation-calling model treats each site in the genome interdependently, meaning the process can be parallelized very easily. The program itself can only make use of a single processor, but it is possible to make use of multiple processors using GNU parallel and calling form non-overlapping genomic regions using the `-r` option.
+Running `accuMUlate` on whole-genome data with many samples can be time-consuming. Fortunately, the mutation-calling model treats each site in the genome interdependently, meaning the process can be parallelized very easily. The program itself can only make use of a single processor, but it is possible to make use of multiple processors using [GNU parallel](http://www.gnu.org/software/parallel/) and calling mutations from non-overlapping genomic regions of the reference genome using the `-r` option.
 
 ### Generating genomic windows from a reference genome
 
