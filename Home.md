@@ -8,6 +8,8 @@ If your data is contained in multiple BAM files (perhaps one per sample), a sing
 
 `accuMUlate` currently requires an ancestor to run properly, if no ancestor data is available, a stand-in ancestor can be added to the bam file using `samtools reheader` to merge a modified header file to the bam file. The header should be modified to include an @RG header that contains an `ID:ANCESTOR` and `SM:A0`. 
 
+To use random access for your BAM files you must index the file using `samtools index`.
+
 ## Running `accuMUlate`
 
 To run `accuMUlate` you will need a bam file, reference genome, and a parameters ini file. The parameters file contains the sample names, the probability that a site is heterozygous, the nucleotide frequencies, the mutation rate, and the ancestor's and descendant's ploidy. A parameters file can be generated using the python script available in `accuMUlate-tools`.
