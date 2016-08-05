@@ -19,27 +19,27 @@ To run `accuMUlate` you will need a bam file, reference genome, and a parameters
 ```
 
 ## Making sense of the results
-| Header                                                           | Description                                                                                                 |
-|------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| Chromosome                                                       |                                                                                                             |
-| BAM allele index start                                           |                                                                                                             |
-| BAM allele index end                                             |                                                                                                             |
-| Reference allele                                                 |                                                                                                             |
-| Sample ID                                                        |                                                                                                             |
-| Wild type -> Mutant                                              | Allele of the wild type and the mutant allele                                                               |
-| Probability of a mutation at the site                            |                                                                                                             |
-| Probability of a mutation in the data                            |                                                                                                             |
-| Probability of correct descendant genotype                       |                                                                                                             |
-| Overall liklihood of a mutation for a site                       |                                                                                                             |
-| Number of reads mapped to a site                                 |                                                                                                             |
-| Number of forward reads that contain the mutation                | Should match number of reverse reads that contain the mutation                                              |
-| Number of reverse reads that contain the mutation                | Should match number of forward reads that contain the mutation                                              |
-| Number of reads that contain the mutation not in the same sample | Reads from other Mutation Accumulation lines that contain the mutation suggesting it is not a true mutation |
-| AD test score for unpaired reads                                 | Invalid                                                                                                     |
-| AD test score for paired reads                                   | Comparison of Mapping Quality Scores between the allele on the forward read and reverse read                |
-| Insert Size                                                      | Length of sequence sample between the adapters                                                              |
-| Fischer's test score for unpaired reads                          | Invalid                                                                                                     |
-| Fischer's test score for paired reads                            | Test for the statistical significance of a mutation in the forward and reverse read                         |
+| Column  | Content                                    | Note                                                                                                                                  |
+|---------|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| 1       | Chromosome                                 | The first three columns represent the position of a putative mutation in `bed` format.                                                |
+| 2       | Bed interval start                         |                                                                                                                                       |
+| 3       | Bed interval end                           |                                                                                                                                       |
+| 4       | Reference allele                           |                                                                                                                                       |
+| 5       | Mutant sample                              | Most probably mutant sample at this site                                                                                              |
+| 6       | Mutation direction                         | Most probable mutation at this site, from ancestral to descendant genotype                                                            |
+| 7       | Probability of a mutation                  | Estimated probability of _at least_ one mutation at this site                                                                         |
+| 8       | Probability of one mutation                | Estimated probability of _exactly_ one mutation at this site                                                                          |
+| 9       | Probability of correct descendant genotype | Akin to a genotype quality score -- probability of the mutation direction above being correct                                         |
+| 10      | Likelihood                                 | Overall likelihood for this site                                                                                                      |
+| 11      | Depth                                      | Number of mapped-bases passing filtering criteria across all samples                                                                  |
+| 12      | FWD reads that contain the mutation        | Number of reads in FWD orientation that support the mutation in the mutant site                                                       |
+| 13      | REV reads that contain the mutation        | Number of reads in REV orientation that support the mutation in the mutant site                                                       |
+| 14      | N. ancestral in mutant                     | Number of reads for a non-mutant allele in the mutant sample (note: you may expect many such reads in a diploid->diploid experiment). |
+| 15      | N. mutant in wt                            | Number of reads matching the putatively-mutant allele in samples that are not mutants                                                 |
+| 16      | Mapping quality difference                 | AD test statistic for a difference in mapping quality between mutant and non-mutant alleles                                           |
+| 17      | Insert Size difference                     | AD test statistic for a difference in inferred insert size between mutant and non-mutant alleles                                      |
+| 18      | Stand Bias                                 | p-value from a Fisher's exact test of stand bias between mutant and non-mutant alleles                                                |
+| 19      | Pair-mapping rate difference               | p-value from a Fisher's exact test examining whether read-pairs map more frequently between mutant and non-mutant alleles.            |                    |
 
 ## Calculating a denominator 
 
