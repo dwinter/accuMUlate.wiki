@@ -57,7 +57,7 @@ Once the files are prepared, `accuMUlate` can be called (with results printed to
 ## Running in parallel
 
 Running `accuMUlate` on whole-genome data with many samples can be time-consuming. Fortunately, the mutation-calling model treats each site in the genome interdependently, meaning the process can be parallelized very easily. The program itself can only make use of a single processor, but it is possible to make use of multiple processors using [GNU parallel](http://www.gnu.org/software/parallel/). 
-```
+
 ### Generating genomic windows from a reference genome
 
 The first step in running `accuMUlate`  in parallel is to generate a set of non-overlapping windows from the reference genome. This can be achieved using the  [`bedtools`](http://bedtools.readthedocs.io/en/latest/) command [`makewindows`](http://bedtools.readthedocs.io/en/latest/content/tools/makewindows.html), where the `-w` option to specifies window size. To use `bedtools makewindows`, the reference genome must first be converted into a dictionary containing the chromosome name and chromosome length, a python script to do this is available in [`accuMUlate-tools`](https://github.com/dwinter/accuMulate-tools). 
@@ -80,7 +80,7 @@ Finally, it is possible to combine GNU parallel and the `-i` option of `accuMUla
 
 ```sh
 parallel -j [n. CPUs] ./accuMUlate -c parameters.ini -b alignment.bam -r reference_genome.fasta -i {} ::: temporary_directory/* > unsorted_out.txt`
-
+```
 When running `accuMUlate` with multiple processors, the results are printed to the out file in whatever order they are generated, and can be sorted into the correct order using the command `sort`:
 
 
