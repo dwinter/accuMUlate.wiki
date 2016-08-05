@@ -19,6 +19,10 @@ To run `accuMUlate` you will need a bam file, reference genome, and a parameters
 ```
 
 ## Making sense of the results
+| example 	| example 	|
+|--------:	|---------	|
+| a       	| a       	|
+| b       	| b       	|
 
 ## Calculating a denominator 
 
