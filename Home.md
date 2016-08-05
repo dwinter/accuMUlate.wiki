@@ -14,13 +14,12 @@ To use random access for your BAM files you must index the file using `samtools 
 
 To run `accuMUlate` you will need a bam file and a reference genome. Although all of the options to `accuMUlate` can be set via the command line, in practice it will usually be easier to set at least some of these via a `.ini` file, which can be specified using the `-c` argument. Details of all of the options that can be passed to the program [are described here](https://github.com/dwinter/accuMUlate/wiki/Program-options). The [`accuMulate-tools`](https://github.com/dwinter/accuMulate-tools) repository contains scripts that may be useful for producing entries in an .ini file:
 
-
 ```sh
-samtools view -H bam/realigned.bam | ./extract_samples.py [ANCESTOR-NAME] - >> params.ini                                                                                                                                                        
-./GC_content.py [REFERENCE-GENOME] >> params.ini                                                                                                                                                                                                                                               
+samtools view -H bam/realigned.bam | ./extract_samples.py [ANCESTOR-NAME] - >> params.ini
+./GC_content.py [REFERENCE-GENOME] >> params.ini 
 ```
 
-Once the files are prepared, `accuMUlate` can be called:
+Once the files are prepared, `accuMUlate` can be called (with results printed to screen, or written to a file using the `-o` option):
 
 ```sh
 ./accuMUlate -c parameters.ini -b alignment.bam -r reference_genome.fasta > out.txt
