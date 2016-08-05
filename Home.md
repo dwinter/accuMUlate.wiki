@@ -19,6 +19,10 @@ To run `accuMUlate` you will need a bam file, reference genome, and a parameters
 ```
 
 ## Making sense of the results
+
+`accuMUlate` generates a table of results, which includes information for every site with a mutation probability greater that the value set by the `-p` option (which defaults to `0.1`). The contents of this file are summarised here, the statistics collected from a given site are discussed in more detail [here].
+
+
 | Column  | Content                                    | Note                                                                                                                                  |
 |---------|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
 | 1       | Chromosome                                 | The first three columns represent the position of a putative mutation in `bed` format.                                                |
