@@ -19,9 +19,27 @@ To run `accuMUlate` you will need a bam file, reference genome, and a parameters
 ```
 
 ## Making sense of the results
-| Chromosome | BAM allele index start | BAM allele index end | Reference allele |               SRX               | Wild type      -> Mutant  | Probability of a mutation at the site | Probability of a mutation in the data | Probability of correct descendant genotype | Overall liklihood of a mutation for a site | Number of reads mapped to a site  | Number of forward reads that contain the mutation | Number of reverse reads that contain the mutation | Number of reads that contain the mutation not in the same sample | AD test score for unpaired reads | AD test score for paired reads | Insert size | Fischer's test score for unpaired reads  | Fischer's test for paired reads |
-|-----------:|------------------------|----------------------|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------|---------------------------------------|---------------------------------------|--------------------------------------------|--------------------------------------------|-----------------------------------|---------------------------------------------------|---------------------------------------------------|------------------------------------------------------------------|----------------------------------|--------------------------------|-------------|------------------------------------------|---------------------------------|
-|  |  |  |  | SRA experiment accession. An object that contains the metadata describing the library, platform selection, and processing parameters involved in a particular sequencing experiment.  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Header                                                           | Description                                                                                                 |
+|------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| Chromosome                                                       |                                                                                                             |
+| BAM allele index start                                           |                                                                                                             |
+| BAM allele index end                                             |                                                                                                             |
+| Reference allele                                                 |                                                                                                             |
+| Sample ID                                                        |                                                                                                             |
+| Wild type -> Mutant                                              | Allele of the wild type and the mutant allele                                                               |
+| Probability of a mutation at the site                            |                                                                                                             |
+| Probability of a mutation in the data                            |                                                                                                             |
+| Probability of correct descendant genotype                       |                                                                                                             |
+| Overall liklihood of a mutation for a site                       |                                                                                                             |
+| Number of reads mapped to a site                                 |                                                                                                             |
+| Number of forward reads that contain the mutation                | Should match number of reverse reads that contain the mutation                                              |
+| Number of reverse reads that contain the mutation                | Should match number of forward reads that contain the mutation                                              |
+| Number of reads that contain the mutation not in the same sample | Reads from other Mutation Accumulation lines that contain the mutation suggesting it is not a true mutation |
+| AD test score for unpaired reads                                 | Invalid                                                                                                     |
+| AD test score for paired reads                                   | Comparison of Mapping Quality Scores between the allele on the forward read and reverse read                |
+| Insert Size                                                      | Length of sequence sample between the adapters                                                              |
+| Fischer's test score for unpaired reads                          | Invalid                                                                                                     |
+| Fischer's test score for paired reads                            | Test for the statistical significance of a mutation in the forward and reverse read                         |
 
 ## Calculating a denominator 
 
