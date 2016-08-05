@@ -27,7 +27,7 @@ Once the files are prepared, `accuMUlate` can be called (with results printed to
 
 ## Making sense of the results
 
-`accuMUlate` generates a table of results, which includes information for every site with a mutation probability greater that the value set by the `-p` option (which defaults to `0.1`). The contents of this file are summarised here, the statistics collected from a given site are discussed in more detail [here].
+`accuMUlate` generates a table of results, which includes information for every site with a mutation probability greater that the value set by the `-p` option (which defaults to `0.1`). In most cases, many of these putative mutations will prove to be false-positives caused my miss-mapped reads or other artefacts of library preparation, sequencing or read-mapping. `accuMUlate` calculates a number of statistics that may help in identifying such sites. The contents of this file are summarized here, the statistics collected from a given site are discussed in more detail [here]().
 
 
 | Column  | Content                                    | Note                                                                                                                                  |
