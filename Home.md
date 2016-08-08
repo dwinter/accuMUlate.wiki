@@ -20,7 +20,7 @@ cmake ..
 `CMake` may throw errors and this stage, letting you know that some of the required packages are not installed. Two of the required packages, [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) and [Boost program options](http://www.boost.org/doc/libs/1_58_0/doc/html/program_options.html) can usually be installed via a package manager, the third (Bamtools) will need to be compiled form source. If you need to install bamtools start by [downloading the latest release](https://github.com/pezmaster31/bamtools/releases) and unpacking the contents. The package can then be compiled:
 
 
-``sh
+```sh
 mkdir build
 cd build
 cmake ..
