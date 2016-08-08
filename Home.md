@@ -1,5 +1,52 @@
 ## Compiling 
 
+### Getting the source code
+You can get the source code for `accuMUlate` by downloading a [realease](), or cloning this repository. 
+
+
+```sh 
+git clone https://github.com/dwinter/accuMUlate.git
+```
+
+### Prerequisites
+
+`accuMUlate` uses [`CMake`](https://cmake.org/) to generate executable files on different operating systems. If you need to install CMake it is likely that your operating system's package manager can help you. With CMake installed you can prepare to compile `accuMUlate` by moving into the "build" directory and running `cmake`:
+
+```sh
+cd build/
+cmake ..
+```
+
+`CMake` may throw errors and this stage, letting you know that some of the required packages are not installed. Two of the required packages, [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) and [Boost program options](http://www.boost.org/doc/libs/1_58_0/doc/html/program_options.html) can usually be installed via a package manager, the third (Bamtools) will need to be compiled form source. If you need to install bamtools start by [downloading the latest release](https://github.com/pezmaster31/bamtools/releases) and unpacking the contents. The package can then be compiled:
+
+
+``sh
+mkdir build
+cd build
+cmake ..
+make
+```
+
+This will create compiled libraries in the `lib/` directory of the bamtools source, and move header files into `include`. For CMake to find these files they need to be in moved into one of the standard paths for libraries and headers. If you aren't sure where to put them you can do this form within the bamtools source directory:
+
+```sh
+mkdir ~/local/lib
+mkdir ~/local/include
+cp -a include/* ~/local/include
+cp lib/* ~/local/lib
+```
+
+### Compile
+
+If the prerequsites are installed compiling `accuMUlate` should be as simple as enterding the `build/` directory and typing
+
+```sh
+cmake ..
+make
+```
+
+Which will create an executable file called `accuMUlate` in the `build/` directory.
+
 ## Preparing your BAM files
 
 `accuMUlate` requires a single BAM file containing data from all of your samples mapped to a reference genome. Because all of the sequencing data is included in a single file, it is crucial that the header of this BAM file contains read-group information, allowing reads to be assigned to samples. `accuMUlate` treats the sample (`SM:`) field of the read-group tag as the identifier for a unique mutation accumulation line (or ancestor). 
