@@ -101,6 +101,30 @@ Once the files are prepared, `accuMUlate` can be called (with results printed to
 
 ## Calculating a denominator 
 
+Very often the goal of a mutation accumulation experiment is to estimate the rate of mutation. This requires knowing both the number of mutations (the numerator) and the number of sites at which you had power to detect mutations (the denominator). `accuMUlate` comes with a program called `denominate` that tries to calculate the number of callable sites. It does this by simulating mutations in your data (by changing the bases in sequencing reads) and attempting to call a mutation. `denominate` takes all teh same arguments as `accuMUlate`, but also allows you to set the following filtering criteria:
+
+```
+  --min-depth arg (=0)                  Minimum sequencing depth for a site to be included
+  --max-depth arg (=4294967295)         Maximum sequencing depth for a site to   be included
+  --min-mutant-strand arg (=0)          Minimum number of alleles supporting the mutant on each strand 
+  --max-anc-in-mutant arg (=4294967295) Maximum number of ancestral alleles in  mutant sample
+  --max-mutant-in-anc arg (=4294967295) Maximum number of mutant alleles in ancestral samples
+  --max-MQ-AD arg (=inf)                Maximum value of the AD test for  mapping quality differences
+  --max-insert-AD arg (=inf)            Maximum value of the AD test for insertvlength differences
+  --min-strand-pval arg (=0)            Minimum p-value for strand bias
+  --min-mapping-pval arg (=0)           Minimum p-value for paired-mapping bias
+```
+
+As with `accMUlate` all of these arguments can be specified via a config file
+
+
+```sh
+./denominate -c denom_params.ini -r ref_genome.fasta -b alignment.fasta > denom.out
+```
+
+The output of `denominate` is a single row of counts of callable sites, the first four values are the number of ancestrally "A", "C", "G" and "T" bases that could be called for the first sample and each subsequent sample is represented by four more columns. 
+[accumultate-tools script for these files]
+
 ## Running in parallel
 
 Running `accuMUlate` on whole-genome data with many samples can be time-consuming. Fortunately, the mutation-calling model treats each site in the genome interdependently, meaning the process can be parallelized very easily. The program itself can only make use of a single processor, but it is possible to make use of multiple processors using [GNU parallel](http://www.gnu.org/software/parallel/). 
