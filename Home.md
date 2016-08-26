@@ -74,30 +74,7 @@ Once the files are prepared, `accuMUlate` can be called (with results printed to
 
 ## Making sense of the results
 
-`accuMUlate` generates a table of results, which includes information for every site with a mutation probability greater that the value set by the `-p` option (which defaults to `0.1`). In most cases, many of these putative mutations will prove to be false-positives caused my miss-mapped reads or other artefacts of library preparation, sequencing or read-mapping. `accuMUlate` calculates a number of statistics that may help in identifying such sites. The contents of this file are summarized here, the statistics collected from a given site are discussed in more detail [here]().
-
-
-| Column  | Content                                    | Note                                                                                                                                  |
-|---------|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| 1       | Chromosome                                 | The first three columns represent the position of a putative mutation in `bed` format.                                                |
-| 2       | Bed interval start                         |                                                                                                                                       |
-| 3       | Bed interval end                           |                                                                                                                                       |
-| 4       | Reference allele                           |                                                                                                                                       |
-| 5       | Mutant sample                              | Most probably mutant sample at this site                                                                                              |
-| 6       | Mutation direction                         | Most probable mutation at this site, from ancestral to descendant genotype                                                            |
-| 7       | Probability of a mutation                  | Estimated probability of _at least_ one mutation at this site                                                                         |
-| 8       | Probability of one mutation                | Estimated probability of _exactly_ one mutation at this site                                                                          |
-| 9       | Probability of correct descendant genotype | Akin to a genotype quality score -- probability of the mutation direction above being correct                                         |
-| 10      | Likelihood                                 | Overall likelihood for this site                                                                                                      |
-| 11      | Depth                                      | Number of mapped-bases passing filtering criteria across all samples                                                                  |
-| 12      | FWD reads that contain the mutation        | Number of reads in FWD orientation that support the mutation in the mutant site                                                       |
-| 13      | REV reads that contain the mutation        | Number of reads in REV orientation that support the mutation in the mutant site                                                       |
-| 14      | N. ancestral in mutant                     | Number of reads for a non-mutant allele in the mutant sample (note: you may expect many such reads in a diploid->diploid experiment). |
-| 15      | N. mutant in wt                            | Number of reads matching the putatively-mutant allele in samples that are not mutants                                                 |
-| 16      | Mapping quality difference                 | AD test statistic for a difference in mapping quality between mutant and non-mutant alleles                                           |
-| 17      | Insert Size difference                     | AD test statistic for a difference in inferred insert size between mutant and non-mutant alleles                                      |
-| 18      | Stand Bias                                 | p-value from a Fisher's exact test of stand bias between mutant and non-mutant alleles                                                |
-| 19      | Pair-mapping rate difference               | p-value from a Fisher's exact test examining whether read-pairs map more frequently between mutant and non-mutant alleles.            |                    |
+`accuMUlate` produces a tab-delimited table of results. Because the first three rows match those of a bed file (chromosome, start, end), this file can be used as such in downstream analysis or subsequent calls to `accuMUlate`. In addition to the position of putative mutations the output contains data on the mutant sample, mutant and ancestral genotypes and a suite of summary statistics that can be used to identify possible false positives. A complete description of the output format is provided here](Output-format), and detailed information on the summary statistics `accuMUlate` calculates for each site is [available on this page](/Site-statistics).
 
 ## Calculating a denominator 
 
