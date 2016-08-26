@@ -13,4 +13,8 @@ Many of these statistics are simply the count of a specific type of sequencing r
 * N. mutant in WT (Column 15)
     * This is the number of reads coming from a WT sample (ancestor and all non-mutant lines) that contain a putatively mutant allele. The presence of putatively mutant alleles in multiple samples suggest mismapping in this region is producing a false positive mutation.
 
+## Two-sample Anderson Darling test statistics
+
+Scholz, F. W and Stephens, M. A. (1987),  _Journal of the American Statistical Association_, *82*(918-924). 
+doi: http://dx.doi.org/10.1080/01621459.1987.10478517
 ## Fisher exact test statistics
