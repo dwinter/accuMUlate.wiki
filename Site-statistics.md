@@ -48,14 +48,14 @@ doi: http://dx.doi.org/10.1080/01621459.1987.10478517
 
 [Fisher's exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test) is used to test for association between two different categorical variables. The test produces a p-value, which gives the probability of the observed data arising if there was no association between the two categorical variables.
 
-`accuMUlate` uses this test to compare reads supporting the mutant and ancestral alleles at a given site. For instance, consider a putatively mutant site at which most of the reads supporting an ancestral allele where mapped to the forward strand of the reference genome while reads containing the ancestral allele are evenly distributed among the forward and reverse strands
+`accuMUlate` uses this test to compare reads supporting the mutant and ancestral alleles at a given site. For instance, consider a putatively mutant site at which most of the reads supporting an ancestral allele where mapped to the forward strand of the reference genome while reads containing the ancestral allele are evenly distributed among the forward and reverse strands.
 
 |           | FWD | REV |
 |-----------|-----|-----|
 | Mutant    | 10  | 1   |
 | Ancestral | 50  | 50  |
 
-Using this data, Fisher's exact test gives a p-value of `~0.01. Thus, the excess of forward-strand reads among the mutant-supporting reads is statistically significant.  On the other hand, this more balanced data produces a p-value of `~0.53`
+Using this data, Fisher's exact test gives a p-value of `~0.01`. Thus, the excess of forward-strand reads among the mutant-supporting reads is statistically significant.  On the other hand, this more balanced data produces a p-value of `~0.53`
 
 |           | FWD | REV |
 |-----------|-----|-----|
