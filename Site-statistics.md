@@ -34,7 +34,7 @@ The Two-Sample Anderson-Darling test is a non-parametric test of the hypothesis 
 |--------------------|-------|-------|-------|--------|
 | A-D test statistic | 1.964 | 3.784 | 6.497 | 9.308  |
 
-The R package [kSamples](https://cran.r-project.org/web/packages/kSamples/index.html) providea function, `ad.pval`, which allows you obtain a p-value for AD statstic. For the two-sample test used here you should set `m`, the degrees of freedom in the test, to `1`. Scholz and Stephens (1987) contains a detailed description of the A-D test and its derivation:
+The R package [kSamples](https://cran.r-project.org/web/packages/kSamples/index.html) provides a function, `ad.pval`, which allows you obtain a p-value for A-D statistic. For the two-sample test used here you should set `m`, the degrees of freedom in the test, to `1`. Scholz and Stephens (1987) contains a detailed description of the A-D test and its derivation:
 
 Scholz, F. W and Stephens, M. A. (1987),  _Journal of the American Statistical Association_, *82*(918-924). 
 doi: http://dx.doi.org/10.1080/01621459.1987.10478517
@@ -42,7 +42,7 @@ doi: http://dx.doi.org/10.1080/01621459.1987.10478517
 
 ## Fisher's Exact Test
 
-[Fisher's exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test) is used to test for association between two different categorical variables. The test produces a p-value, which gives teh probability of the observed data arising if there was no association between the two categorical variables.
+[Fisher's exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test) is used to test for association between two different categorical variables. The test produces a p-value, which gives the probability of the observed data arising if there was no association between the two categorical variables.
 
 `accuMUlate` uses this test to compare reads supporting the mutant and ancestral alleles at a given site. For instance, consider a putatively mutant site at which most of the reads supporting an ancestral allele where mapped to the forward strand of the reference genome while reads containing the ancestral allele are evenly distributed among the forward and reverse strands
 
