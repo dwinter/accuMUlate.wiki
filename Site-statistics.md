@@ -1,0 +1,1 @@
+When `accumulate` identifies a putative mutation it produces a set of summary statistics that might assist in identifying false positives 
