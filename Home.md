@@ -74,11 +74,13 @@ Once the files are prepared, `accuMUlate` can be called (with results printed to
 
 ## Making sense of the results
 
-`accuMUlate` produces a tab-delimited table of results. Because the first three rows match those of a bed file (chromosome, start, end), this file can be used as such in downstream analysis or subsequent calls to `accuMUlate`. In addition to the position of putative mutations the output contains data on the mutant sample, mutant and ancestral genotypes and a suite of summary statistics that can be used to identify possible false positives. A complete description of the output format is provided here](Output-format), and detailed information on the summary statistics `accuMUlate` calculates for each site is [available on this page](/Site-statistics).
+`accuMUlate` produces a tab-delimited table of results. Because the first three rows match those of a bed file (chromosome, start, end), this file can be used as such in downstream analysis or subsequent calls to `accuMUlate`. In addition to the position of putative mutations the output contains data on the mutant sample, mutant and ancestral genotypes and a suite of summary statistics that can be used to identify possible false positives. 
+
+[A complete description of the output format is provided here](/Output-format), and [detailed information on the summary statistics `accuMUlate` calculates for each site is available on this page](/Site-statistics).
 
 ## Calculating a denominator 
 
-Very often the goal of a mutation accumulation experiment is to estimate the rate of mutation. This requires knowing both the number of mutations (the numerator) and the number of sites at which you had power to detect mutations (the denominator). `accuMUlate` comes with a program called `denominate` that tries to calculate the number of callable sites. It does this by simulating mutations in your data (by changing the bases in sequencing reads) and attempting to call a mutation. `denominate` takes all teh same arguments as `accuMUlate`, but also allows you to set the following filtering criteria:
+Very often the goal of a mutation accumulation experiment is to estimate the rate of mutation. This requires knowing both the number of mutations (the numerator) and the number of sites at which you had power to detect mutations (the denominator). `accuMUlate` comes with a program called `denominate` that tries to calculate the number of callable sites. It does this by simulating mutations in your data (by changing the bases in sequencing reads) and attempting to call a mutation. `denominate` takes all of arguments `accuMUlate` does, but also allows you to set the following filtering criteria:
 
 ```
   --min-depth arg (=0)                  Minimum sequencing depth for a site to be included
