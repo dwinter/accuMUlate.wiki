@@ -14,6 +14,8 @@ The first five statistical columns are simply counts of a specific type of seque
 * N. mutant in WT (Column 15)
     * This is the number of reads coming from a WT sample (ancestor and all non-mutant lines) that contain a putatively mutant allele. The presence of putatively mutant alleles in multiple samples suggest mismapping in this region is producing a false positive mutation.
 
+The final four columns are the result of one of two statistical tests. More details about these tests are provided below.
+
 * Mapping quality difference (Column 16).
   * [An Anderson-Darling test statistic](#two-sample-anderson-darling-test-statistics) comparing the distribution of mapping quality scores in all reads that contain an apparently-mutant site with the mapping quality scores of reads that contain an ancestral read. A large score for this statistic might suggest an apparent mutation is caused by mismapped reads.
 
