@@ -25,4 +25,13 @@ The R package [kSamples](https://cran.r-project.org/web/packages/kSamples/index.
 
 Scholz, F. W and Stephens, M. A. (1987),  _Journal of the American Statistical Association_, *82*(918-924). 
 doi: http://dx.doi.org/10.1080/01621459.1987.10478517
-## Fisher exact test statistics
+
+``accumulate` uses the A-D test twice:
+
+
+* Mapping quality difference (Column 16).
+  * Here the A-D test compares the distribution of mapping quality scores in all reads that contain an apparently-mutant site with the mapping quality scores of reads that contain an ancestral read. A large score for this statistic might suggest an apparent mutation is caused by mismapped reads.
+
+* Insert size difference (Column 17).
+  * If paired-end sequencing is used in an experiment then the value for this column is an A-D test statistic for a difference in inferred insert size (i.e. the genomic distance between FWD and REV reads from the same molecule) between all read-pairs containing an apparently mutant allele and those containing an ancestral allele. As with the MQ difference, A large score for this statistic might suggest an apparent mutation is caused by mismapped reads. In particular the presence of indels or copy number variants close to the apparent mutation could lead to large scores for this statistic
+
