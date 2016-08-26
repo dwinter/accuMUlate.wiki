@@ -2,7 +2,7 @@ When `accumulate` identifies a putative mutation it produces a set of summary st
 
 ## Statistics
  
-Many of these statistics are simply the count of a specific type of sequencing read at a given site. 
+The first five statistical columns are simply counts of a specific type of sequencing read at a given site. 
 
 * Depth (Column 11).
   * This is simply the total sequencing depth at a given site after the mapping and base-quality filters have been applied. Sites with unusually high sequencing coverage may represent repeat elements or gene duplications that are not included in the reference genome. 
