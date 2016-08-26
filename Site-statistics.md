@@ -1,6 +1,6 @@
 When `accumulate` identifies a putative mutation it produces a set of summary statistics that might assist in identifying false positives. [A brief description of these statistics](Output-format) is given in page describing the program's output. This page gives a more detailed description of these statistics and a guide to their interpretation. 
 
-## Read Counts
+## Statistics
  
 Many of these statistics are simply the count of a specific type of sequencing read at a given site. 
 
@@ -10,8 +10,21 @@ Many of these statistics are simply the count of a specific type of sequencing r
   * These columns represent the number of sequencing reads in the putatively mutant sample that support the putative mutation (i.e. the most likely allele of the mutant). The counts are separated into those mapping to the forward strand of the reference genome and those mapping to the reverse strand. A preponderance of one or other class of read may suggest an abnormality up- or downstream of the putative mutation is causing mapping errors that produce a false positive mutation.
 * N. ancestral in mutant (Column 14)
     * This is the number of reads coming from the mutant sample and matching the most probable ancestral allele. You would expect very few such reads in true mutations from an experiment with haploid descendant lines. On the other hand, diploid heterozygous mutants arising from a homozygous diploid ancestor should contain approximately equal numbers of ancestral and non-ancestral alleles.
+
 * N. mutant in WT (Column 15)
     * This is the number of reads coming from a WT sample (ancestor and all non-mutant lines) that contain a putatively mutant allele. The presence of putatively mutant alleles in multiple samples suggest mismapping in this region is producing a false positive mutation.
+
+* Mapping quality difference (Column 16).
+  * Here the A-D test compares the distribution of mapping quality scores in all reads that contain an apparently-mutant site with the mapping quality scores of reads that contain an ancestral read. A large score for this statistic might suggest an apparent mutation is caused by mismapped reads.
+
+* Insert size difference (Column 17).
+  * If paired-end sequencing is used in an experiment then the value for this column is an A-D test statistic for a difference in inferred insert size (i.e. the genomic distance between FWD and REV reads from the same molecule) between all read-pairs containing an apparently mutant allele and those containing an ancestral allele. As with the MQ difference, A large score for this statistic might suggest an apparent mutation is caused by mismapped reads. In particular the presence of indels or copy number variants close to the apparent mutation could lead to large scores for this statistic.
+
+* Fisher strand bias (Column 18).
+  * The test demonstrated above, a comparison between the stand to which reads supporting the mutant and ancestral alleles at a given site map.
+
+*Pair-mapping rate difference (Column 19).
+  * If paired-end sequencing is used in an experiment then the value for this column is an p-value of a test of association between the allele that a read supports (ancestral or mutant) and whether or not read's pair was successfully mapped to the reference genome. 
 
 ## Two-sample Anderson-Darling test statistics
 
@@ -26,14 +39,6 @@ The R package [kSamples](https://cran.r-project.org/web/packages/kSamples/index.
 Scholz, F. W and Stephens, M. A. (1987),  _Journal of the American Statistical Association_, *82*(918-924). 
 doi: http://dx.doi.org/10.1080/01621459.1987.10478517
 
-``accumulate` uses the A-D test twice:
-
-
-* Mapping quality difference (Column 16).
-  * Here the A-D test compares the distribution of mapping quality scores in all reads that contain an apparently-mutant site with the mapping quality scores of reads that contain an ancestral read. A large score for this statistic might suggest an apparent mutation is caused by mismapped reads.
-
-* Insert size difference (Column 17).
-  * If paired-end sequencing is used in an experiment then the value for this column is an A-D test statistic for a difference in inferred insert size (i.e. the genomic distance between FWD and REV reads from the same molecule) between all read-pairs containing an apparently mutant allele and those containing an ancestral allele. As with the MQ difference, A large score for this statistic might suggest an apparent mutation is caused by mismapped reads. In particular the presence of indels or copy number variants close to the apparent mutation could lead to large scores for this statistic.
 
 ## Fisher's Exact Test
 
@@ -53,10 +58,4 @@ Using this data, Fisher's exact test gives a p-value of `~0.01. Thus, the excess
 | Mutant    | 4   | 7   |
 | Ancestral | 50  | 50  |
 
-`accuMUlate` uses this test twice.
 
-* Fisher strand bias (Column 18).
-  * The test demonstrated above, a comparison between the stand to which reads supporting the mutant and ancestral alleles at a given site map.
-
-*Pair-mapping rate difference (Column 19).
-  * If paired-end sequencing is used in an experiment then the value for this column is an p-value of a test of association between the allele that a read supports (ancestral or mutant) and whether or not read's pair was successfully mapped to the reference genome. 
