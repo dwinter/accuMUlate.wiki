@@ -33,5 +33,22 @@ doi: http://dx.doi.org/10.1080/01621459.1987.10478517
   * Here the A-D test compares the distribution of mapping quality scores in all reads that contain an apparently-mutant site with the mapping quality scores of reads that contain an ancestral read. A large score for this statistic might suggest an apparent mutation is caused by mismapped reads.
 
 * Insert size difference (Column 17).
-  * If paired-end sequencing is used in an experiment then the value for this column is an A-D test statistic for a difference in inferred insert size (i.e. the genomic distance between FWD and REV reads from the same molecule) between all read-pairs containing an apparently mutant allele and those containing an ancestral allele. As with the MQ difference, A large score for this statistic might suggest an apparent mutation is caused by mismapped reads. In particular the presence of indels or copy number variants close to the apparent mutation could lead to large scores for this statistic
+  * If paired-end sequencing is used in an experiment then the value for this column is an A-D test statistic for a difference in inferred insert size (i.e. the genomic distance between FWD and REV reads from the same molecule) between all read-pairs containing an apparently mutant allele and those containing an ancestral allele. As with the MQ difference, A large score for this statistic might suggest an apparent mutation is caused by mismapped reads. In particular the presence of indels or copy number variants close to the apparent mutation could lead to large scores for this statistic.
 
+## Fisher's Exact Test
+
+[Fisher's exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test) is used to test for association between two different categorical variables. The test produces a p-value, which gives teh probability of the observed data arising if there was no association between the two categorical variables.
+
+`accuMUlate` uses this test to compare reads supporting the mutant and ancestral alleles at a given site. For instance, consider a putatively mutant site at which most of the reads supporting an ancestral allele where mapped to the forward strand of the reference genome while reads containing the ancestral allele are evenly distributed among the forward and reverse strands
+
+|           | FWD | REV |
+|-----------|-----|-----|
+| Mutant    | 10  | 1   |
+| Ancestral | 50  | 50  |
+
+Using this data, Fisher's exact test gives a p-value of `~ 0.01. Thus, the excess of forward-strand reads among the mutant-supporting reads is statistically significant.  On the other hand, this more balanced data produces a p-value of `~0.5`
+
+|           | FWD | REV |
+|-----------|-----|-----|
+| Mutant    | 4   | 7   |
+| Ancestral | 50  | 50  |
