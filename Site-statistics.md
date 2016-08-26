@@ -21,10 +21,10 @@ Many of these statistics are simply the count of a specific type of sequencing r
   * If paired-end sequencing is used in an experiment then the value for this column is an [Anderson-Darling test statistic](#two-sample-anderson-darling-test-statistics) for a difference in inferred insert size (i.e. the genomic distance between FWD and REV reads from the same molecule) between all read-pairs containing an apparently mutant allele and those containing an ancestral allele. As with the MQ difference, a large score for this statistic might suggest an apparent mutation is caused by mismapped reads. In particular the presence of indels or copy number variants close to the apparent mutation could lead to large scores for this statistic.
 
 * Strand bias (Column 18).
-  * The test demonstrated above, a comparison between the stand to which reads supporting the mutant and ancestral alleles at a given site map.
+  * [Fisher's exact test](https://github.com/dwinter/accuMUlate/wiki/Site-statistics#fishers-exact-test) for an association between the strand to which reads supporting the mutant and ancestral alleles at a given site map. This is the same comparison as is used to describe the Fisher's test below.
 
 * Pair-mapping rate difference (Column 19).
-  * If paired-end sequencing is used in an experiment then the value for this column is an p-value of a test of association between the allele that a read supports (ancestral or mutant) and whether or not read's pair was successfully mapped to the reference genome. 
+  * If paired-end sequencing is used in an experiment then the value for this column is an p-value of a [Fisher's exact test](https://github.com/dwinter/accuMUlate/wiki/Site-statistics#fishers-exact-test) for an association between the allele that a read supports (ancestral or mutant) and whether or not that read's pair was successfully mapped to the reference genome. 
 
 ## Two-sample Anderson-Darling test statistics
 
