@@ -46,9 +46,17 @@ doi: http://dx.doi.org/10.1080/01621459.1987.10478517
 | Mutant    | 10  | 1   |
 | Ancestral | 50  | 50  |
 
-Using this data, Fisher's exact test gives a p-value of `~ 0.01. Thus, the excess of forward-strand reads among the mutant-supporting reads is statistically significant.  On the other hand, this more balanced data produces a p-value of `~0.5`
+Using this data, Fisher's exact test gives a p-value of `~0.01. Thus, the excess of forward-strand reads among the mutant-supporting reads is statistically significant.  On the other hand, this more balanced data produces a p-value of `~0.53`
 
 |           | FWD | REV |
 |-----------|-----|-----|
 | Mutant    | 4   | 7   |
 | Ancestral | 50  | 50  |
+
+`accuMUlate` uses this test twice.
+
+* Fisher strand bias (Column 18).
+  * The test demonstrated above, a comparison between the stand to which reads supporting the mutant and ancestral alleles at a given site map.
+
+*Pair-mapping rate difference (Column 19).
+  * If paired-end sequencing is used in an experiment then the value for this column is an p-value of a test of association between the allele that a read supports (ancestral or mutant) and whether or not read's pair was successfully mapped to the reference genome. 
