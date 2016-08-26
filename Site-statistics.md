@@ -15,9 +15,13 @@ Many of these statistics are simply the count of a specific type of sequencing r
 
 ## Two-sample Anderson-Darling test statistics
 
-The Two-Sample Anderson-Darling test is a non-parametric test of the hypothesis that two samples could have be drawn from the same underlying distribution. Compared with similar tests, it has the advantage of not requiring a particular underlying distribution to be assumed. `accuMUlate` reports the test statistic produced by comparing two distributions.
+The Two-Sample Anderson-Darling test is a non-parametric test of the hypothesis that two samples could have be drawn from the same underlying distribution. Compared with similar tests, it has the advantage of not requiring a particular underlying distribution to be assumed. `accuMUlate` reports the test statistic produced by the Anderson Darling test. Though there is no closed form formula for converting these statistics into p-values it is possible to find statistics that correspond to critical values via simulation. The following table should give you a feel for to interpret the A-D statistic.
 
+| critical value     | 0.05  | 0.01  | 0.001 | 0.0001 |
+|--------------------|-------|-------|-------|--------|
+| A-D test statistic | 1.964 | 3.784 | 6.497 | 9.308  |
 
+The R package [kSamples](https://cran.r-project.org/web/packages/kSamples/index.html) providea function, `ad.pval`, which allows you obtain a p-value for AD statstic. For the two-sample test used here you should set `m`, the degrees of freedom in the test, to `1`. Scholz and Stephens (1987) contains a detailed description of the A-D test and its derivation:
 
 Scholz, F. W and Stephens, M. A. (1987),  _Journal of the American Statistical Association_, *82*(918-924). 
 doi: http://dx.doi.org/10.1080/01621459.1987.10478517
