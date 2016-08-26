@@ -1,1 +1,16 @@
-When `accumulate` identifies a putative mutation it produces a set of summary statistics that might assist in identifying false positives 
+When `accumulate` identifies a putative mutation it produces a set of summary statistics that might assist in identifying false positives. [A brief description of these statistics](Output-format) is given in page describing the program's output. This page gives a more detailed description of these statistics and a guide to their interpretation. 
+
+## Read Counts
+ 
+Many of these statistics are simply the count of a specific type of sequencing read at a given site. 
+
+* Depth (Column 11).
+  * This is simply the total sequencing depth at a given site after the mapping and base-quality filters have been applied. Sites with unusually high sequencing coverage may represent repeat elements or gene duplications that are not included in the reference genome. 
+* Number of FWD (Column 12) and REV (Column 13) orientation reads supporting a mutation.
+  * These columns represent the number of sequencing reads in the putatively mutant sample that support the putative mutation (i.e. the most likely allele of the mutant). The counts are separated into those mapping to the forward strand of the reference genome and those mapping to the reverse strand. A preponderance of one or other class of read may suggest an abnormality up- or downstream of the putative mutation is causing mapping errors that produce a false positive mutation.
+* N. ancestral in mutant (Column 14)
+    * This is the number of reads coming from the mutant sample and matching the most probable ancestral allele. You would expect very few such reads in true mutations from an experiment with haploid descendant lines. On the other hand, diploid heterozygous mutants arising from a homozygous diploid ancestor should contain approximately equal numbers of ancestral and non-ancestral alleles.
+* N. mutant in WT (Column 15)
+    * This is the number of reads coming from a WT sample (ancestor and all non-mutant lines) that contain a putatively mutant allele. The presence of putatively mutant alleles in multiple samples suggest mismapping in this region is producing a false positive mutation.
+
+## Fisher exact test statistics
