@@ -76,11 +76,11 @@ Once the files are prepared, `accuMUlate` can be called (with results printed to
 
 `accuMUlate` produces a tab-delimited table of results. Because the first three rows match those of a bed file (chromosome, start, end), this file can be used as such in downstream analysis or subsequent calls to `accuMUlate`. In addition to the position of putative mutations the output contains data on the mutant sample, mutant and ancestral genotypes and a suite of summary statistics that can be used to identify possible false positives. 
 
-[A complete description of the output format is provided here](/Output-format), and [detailed information on the summary statistics `accuMUlate` calculates for each site is available on this page](/Site-statistics).
+[A complete description of the output format is provided here](https://github.com/dwinter/accuMUlate/wiki/Output-format), and [detailed information on the summary statistics `accuMUlate` calculates for each site is available on this page](https://github.com/dwinter/accuMUlate/wiki/Site-statistics).
 
 ## Calculating a denominator 
 
-Very often the goal of a mutation accumulation experiment is to estimate the rate of mutation. This requires knowing both the number of mutations (the numerator) and the number of sites at which you had power to detect mutations (the denominator). `accuMUlate` comes with a program called `denominate` that tries to calculate the number of callable sites. It does this by simulating mutations in your data (by changing the bases in sequencing reads) and attempting to call a mutation. `denominate` takes all of arguments `accuMUlate` does, but also allows you to set the following filtering criteria:
+Very often the goal of a mutation accumulation experiment is to estimate the rate of mutation. This requires knowing both the number of mutations (the numerator) and the number of sites at which you had power to detect mutations (the denominator). `accuMUlate` comes with a program called `denominate` that tries to calculate the number of callable sites. It does this by simulating mutations in your data (by changing the bases in sequencing reads) and attempting to call a mutation. `denominate` takes all of the arguments `accuMUlate` does, but also allows you to set the following filtering criteria:
 
 ```
   --min-depth arg (=0)                  Minimum sequencing depth for a site to be included
@@ -89,7 +89,7 @@ Very often the goal of a mutation accumulation experiment is to estimate the rat
   --max-anc-in-mutant arg (=4294967295) Maximum number of ancestral alleles in  mutant sample
   --max-mutant-in-anc arg (=4294967295) Maximum number of mutant alleles in ancestral samples
   --max-MQ-AD arg (=inf)                Maximum value of the AD test for  mapping quality differences
-  --max-insert-AD arg (=inf)            Maximum value of the AD test for insertvlength differences
+  --max-insert-AD arg (=inf)            Maximum value of the AD test for insert length differences
   --min-strand-pval arg (=0)            Minimum p-value for strand bias
   --min-mapping-pval arg (=0)           Minimum p-value for paired-mapping bias
 ```
@@ -110,7 +110,7 @@ Running `accuMUlate` on whole-genome data with many samples can be time-consumin
 
 ### Generating genomic windows from a reference genome
 
-The first step in running `accuMUlate`  in parallel is to generate a set of non-overlapping windows from the reference genome. This can be achieved using the  [`bedtools`](http://bedtools.readthedocs.io/en/latest/) command [`makewindows`](http://bedtools.readthedocs.io/en/latest/content/tools/makewindows.html), where the `-w` option to specifies window size. To use `bedtools makewindows`, the reference genome must first be converted into a dictionary containing the chromosome name and chromosome length, a python script to do this is available in [`accuMUlate-tools`](https://github.com/dwinter/accuMulate-tools). 
+The first step in running `accuMUlate`  in parallel is to generate a set of non-overlapping windows from the reference genome. This can be achieved using the  [`bedtools`](http://bedtools.readthedocs.io/en/latest/) command [`makewindows`](http://bedtools.readthedocs.io/en/latest/content/tools/makewindows.html), where the `-w` option to specifies a window size. To use `bedtools makewindows`, the reference genome must first be converted into a dictionary containing the chromosome name and chromosome length, a python script to do this is available in [`accuMUlate-tools`](https://github.com/dwinter/accuMulate-tools). 
 
 ```sh
 dictionary_converter.py [reference_genome] > reference_genome.dict
@@ -126,12 +126,12 @@ bedtools makewindows -g reference_genome.dict -w 100000 | split -l 1 - tmp/
 
 ### Calling mutations from each window
 
-Finally, it is possible to combine GNU parallel and the `-i` option of `accuMUlate ` to call mutations from each of these windows: 
+Finally, it is possible to combine GNU `parallel` and the `-i` option of `accuMUlate ` to call mutations from each of these windows: 
 
 ```sh
 parallel -j [n. CPUs] ./accuMUlate -c parameters.ini -b alignment.bam -r reference_genome.fasta -i {} ::: temporary_directory/* > unsorted_out.txt`
 ```
-When running `accuMUlate` with multiple processors, the results are printed to the out file in whatever order they are generated, and can be sorted into the correct order using the command `sort`:
+When running `accuMUlate` with multiple processors, the results are printed  in whatever order they are generated, and can be sorted into the correct order using the command `sort`:
 
 
 ```sh
